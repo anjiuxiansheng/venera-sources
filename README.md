@@ -11,11 +11,9 @@
 https://raw.githubusercontent.com/anjiuxiansheng/venera-sources/main/index.json
 ```
 
-国内如果 raw 慢，换这个（jsDelivr 镜像）：
-
-```
-https://cdn.jsdelivr.net/gh/anjiuxiansheng/venera-sources@main/index.json
-```
+> raw 的 CDN 有约 5 分钟缓存：这边刚改完源，App 立刻点「检查更新」可能还是旧版本，等几分钟再试。
+>
+> jsDelivr 镜像也能用（`https://cdn.jsdelivr.net/gh/anjiuxiansheng/venera-sources@main/index.json`），但它对分支的缓存长达 12 小时，**只适合当 raw 打不开时的备用**，不适合日常更新。
 
 ## 收录的 16 个源
 
