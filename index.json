@@ -1,0 +1,114 @@
+[
+  {
+    "name": "GoDa漫画",
+    "fileName": "sources/goda.js",
+    "key": "goda",
+    "version": "1.2.4",
+    "description": "✅可用（12-08实测：605章，图正常）"
+  },
+  {
+    "name": "优酷漫画",
+    "fileName": "sources/ykmh.js",
+    "key": "ykmh",
+    "version": "1.1.0",
+    "description": "✅可用（12-08实测：645章，图正常）"
+  },
+  {
+    "name": "动漫屋",
+    "fileName": "sources/dm5.js",
+    "key": "dm5",
+    "version": "7.0.3",
+    "description": "✅可用（12-08实测：3章，图正常）"
+  },
+  {
+    "name": "图库漫画",
+    "fileName": "sources/tuku_cc.js",
+    "key": "tuku_cc",
+    "version": "1.0.2",
+    "description": "✅可用（12-08实测：3章，图正常）"
+  },
+  {
+    "name": "嬉皮漫画",
+    "fileName": "sources/hipmh.js",
+    "key": "hipmh",
+    "version": "1.0.9",
+    "description": "✅可用（12-08实测：602章，图正常）"
+  },
+  {
+    "name": "漫客栈",
+    "fileName": "sources/mkzhan.js",
+    "key": "mkzhan",
+    "version": "1.1.4",
+    "description": "✅可用（12-08实测：56章，图正常）"
+  },
+  {
+    "name": "漫蛙吧",
+    "fileName": "sources/manwaba.js",
+    "key": "manwaba",
+    "version": "1.1.3",
+    "description": "✅可用（12-08实测：1章，图正常）"
+  },
+  {
+    "name": "瓜子漫画",
+    "fileName": "sources/guazimanhua.js",
+    "key": "guazimanhua",
+    "version": "1.0.4",
+    "description": "✅可用（12-08实测：447章，图正常）"
+  },
+  {
+    "name": "腾讯动漫",
+    "fileName": "sources/tencent_comics.js",
+    "key": "tencent_comics",
+    "version": "1.1.3",
+    "description": "✅可用（12-08实测：43章，图正常）"
+  },
+  {
+    "name": "腾讯动漫（正版）",
+    "fileName": "sources/qq_comic_official.js",
+    "key": "qq_comic_official",
+    "version": "2.0.0",
+    "description": "✅可用（12-08实测：625章，图正常）"
+  },
+  {
+    "name": "腾讯动漫（正版）",
+    "fileName": "sources/qq_comic_official_v1.js",
+    "key": "qq_comic_official_v1",
+    "version": "1.0.3",
+    "description": "✅可用（12-08实测：625章，图正常）"
+  },
+  {
+    "name": "飞翔漫画",
+    "fileName": "sources/ffppt.js",
+    "key": "ffppt",
+    "version": "1.0.2",
+    "description": "✅可用（12-08实测：50章，图正常）"
+  },
+  {
+    "name": "包子漫画",
+    "fileName": "sources/baozi_cn.js",
+    "key": "baozimh_cn",
+    "version": "1.0.0",
+    "description": "✅可用（12-08实测：996章，图正常）"
+  },
+  {
+    "name": "读漫屋",
+    "fileName": "sources/dumanwu.js",
+    "key": "dumanwu",
+    "version": "17.0.0",
+    "description": "✅可用（12-08实测：378章，图正常）"
+  },
+  {
+    "name": "好看漫画",
+    "fileName": "sources/haokan_txt.js",
+    "key": "haokan_txt",
+    "version": "1.0.4",
+    "description": "✅可用（12-08实测：277章，图正常）"
+  },
+  {
+    "name": "漫画1234",
+    "fileName": "sources/mh1234.js",
+    "key": "mh1234",
+    "version": "1.0.0",
+    "description": "✅可用（12-09 复核：海贼王 2557 章，图正常 206/webp）"
+  }
+]
