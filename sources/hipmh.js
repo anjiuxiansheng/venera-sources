@@ -1,7 +1,7 @@
 class Hipmh extends ComicSource {
     name = "嬉皮漫畫"
     key = "hipmh"
-    version = "1.0.9"
+    version = "1.1.0"
     minAppVersion = "1.6.0"
     url = "https://raw.githubusercontent.com/anjiuxiansheng/venera-sources/main/sources/hipmh.js"
 
@@ -223,6 +223,13 @@ class Hipmh extends ComicSource {
         title: "嬉皮漫畫",
         parts: [
             {
+                name: "更新",
+                type: "fixed",
+                itemType: "category",
+                categories: ["最近更新"],
+                categoryParams: ["all:1"]
+            },
+            {
                 name: "分區",
                 type: "fixed",
                 itemType: "category",
@@ -258,7 +265,9 @@ class Hipmh extends ComicSource {
             const p = Number(page) > 0 ? Number(page) : 1
             const sel = this.resolveCategoryParam(param, category)
             if (!sel) return { comics: [], maxPage: p }
-            const url = `${Hipmh.apiHost}/v1/mangas?${sel}&sort=updated&page=${p}&per_page=${Hipmh.pageSize}`
+            // "all" = 不加筛选，按更新时间倒序拿全站（「最近更新」分类）
+            const filter = sel === "all" ? "" : sel + "&"
+            const url = `${Hipmh.apiHost}/v1/mangas?${filter}sort=updated&page=${p}&per_page=${Hipmh.pageSize}`
             const res = await Network.get(url, this.apiHeaders())
             if (res.status !== 200) throw `Invalid status code: ${res.status}`
             return this.parseListBody(res.body, p)
@@ -285,6 +294,7 @@ class Hipmh extends ComicSource {
             if (kind === "status") {
                 return (value === "ongoing" || value === "completed") ? ("status=" + value) : ""
             }
+            if (kind === "all") return "all"
             return ""
         }
         if (/^\d+$/.test(s)) return "genre=" + s

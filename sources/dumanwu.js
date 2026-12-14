@@ -2,7 +2,7 @@
 class Dumanwu extends ComicSource {
   name = "读漫屋";
   key = "dumanwu";
-  version = "17.0.0";
+  version = "17.1.0";
   minAppVersion = "1.6.0";
   url = "https://raw.githubusercontent.com/anjiuxiansheng/venera-sources/main/sources/dumanwu.js";
 
@@ -143,6 +143,13 @@ class Dumanwu extends ComicSource {
     title: "读漫屋",
     parts: [
       {
+        name: "更新",
+        type: "fixed",
+        itemType: "category",
+        categories: ["最近更新"],
+        categoryParams: ["rank:5"]
+      },
+      {
         name: "按题材",
         type: "fixed",
         categories: ["冒险", "热血", "都市", "玄幻", "悬疑", "耽美", "恋爱", "生活", "搞笑", "穿越", "修真", "后宫", "女主", "古风", "连载", "完结"],
@@ -154,7 +161,15 @@ class Dumanwu extends ComicSource {
 
   categoryComics = {
     load: async (category, param, options, page) => {
-      var url = this.baseUrl + "/sort/" + param + "?page=" + page;
+      var p = Number(page) > 0 ? Number(page) : 1;
+      var seg = ("" + (param || "")).trim();
+      // "rank:N" = 站点的榜单页 /rank/N（rank:5 就是站上标题为「最近更新」的那页，
+      // 50 部按更新时间倒序；站点本身不分页，所以 maxPage 固定 1，避免翻页拿到重复内容）。
+      var isRank = seg.indexOf("rank:") === 0;
+      if (isRank && !/^rank:\d+$/.test(seg)) return { comics: [], maxPage: 1 };
+      var url = isRank
+        ? this.baseUrl + "/rank/" + seg.substring(5)
+        : this.baseUrl + "/sort/" + seg + "?page=" + p;
       var res = await Network.get(url, this.headers);
       if (res.status !== 200) throw "加载失败: " + res.status;
       var doc = new HtmlDocument(res.body);
@@ -164,7 +179,8 @@ class Dumanwu extends ComicSource {
       } finally {
         if (doc.dispose) doc.dispose();
       }
-      return { comics: comics, maxPage: comics.length > 0 ? page + 1 : page };
+      if (isRank) return { comics: comics, maxPage: 1 };
+      return { comics: comics, maxPage: comics.length > 0 ? p + 1 : p };
     },
     optionList: []
   };
